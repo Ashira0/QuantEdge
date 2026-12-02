@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "window": {
+    "start": "2021-01-01T00:00:00Z",
+    "end": "2024-01-01T00:00:00Z"
+  },
+  "initial_cash": "10000",
+  "quote_currency": "USDT",
+  "costs_bps": {"fee_bps": "10", "slippage_bps": "5", "half_spread_bps": "0"},
+  "long_target": "0.95",
+  "parameters": {
+    "ema-crossover": {"fast": 20, "slow": 50},
+    "z-score": {"lookback": 20, "entry": -2.0, "exit": 0.0},
+    "donchian-breakout": {"entry_window": 20, "exit_window": 10, "atr_window": 14}
+  },
+  "experiments": [
+    {"id": "EXP-001", "asset": "BTC/USDT", "timeframe": "1h"},
+    {"id": "EXP-002", "asset": "BTC/USDT", "timeframe": "4h"},
+    {"id": "EXP-003", "asset": "ETH/USDT", "timeframe": "1h"},
+    {"id": "EXP-004", "asset": "ETH/USDT", "timeframe": "4h"}
+  ]
+}
