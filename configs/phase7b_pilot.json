@@ -1,0 +1,26 @@
+{
+  "id": "DATA-PILOT-001",
+  "start": "2021-01-01",
+  "end_exclusive": "2024-01-01",
+  "symbols": {
+    "BTCUSDT": "frozen BTC reference and ordinary control",
+    "ETHUSDT": "frozen ETH reference and ordinary control",
+    "ADAUSDT": "ordinary full-history control",
+    "LINKUSDT": "ordinary full-history control",
+    "SOLUSDT": "ordinary full-history control",
+    "APTUSDT": "2022 listing with exact exchange announcement",
+    "ARBUSDT": "2023 listing with tentative announced time",
+    "AIONUSDT": "2023 spot cessation and no matching funding archive",
+    "DNTUSDT": "2022 spot cessation and no matching funding archive",
+    "CVCUSDT": "four internal missing months",
+    "FTTUSDT": "nine internal missing months and unresolved USDT spot halt timeline",
+    "BTTUSDT": "old denomination and 2022 withdrawal from spot",
+    "BTTCUSDT": "new contract and 1:1000 migration relationship; separate age and series",
+    "LUNAUSDT": "recycled ticker with a disputed continuous archive identity",
+    "BETHUSDT": "ETH staking receipt and October 2023 spot cessation"
+  },
+  "funding_symbols": ["BTCUSDT", "ETHUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT"],
+  "ordinary_controls": ["BTCUSDT", "ETHUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT"],
+  "eligibility": {"listing_age_days": 90, "feature_days": 60, "min_valid_daily": 29, "liquidity_days": 30, "hourly_coverage": 0.99, "min_median_quote": 5000000},
+  "acceptance": {"ordinary_hourly_coverage": 0.99, "ordinary_daily_coverage": 0.99, "ordinary_daily_reconciliation": 0.995}
+}

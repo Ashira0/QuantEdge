@@ -1,0 +1,13 @@
+{
+  "id": "FUND-001",
+  "training_year": 2021,
+  "evaluation_years": [2022, 2023],
+  "decision_hour_utc": 3,
+  "observation_delay_hours": 2,
+  "feature_hours": 24,
+  "execution_delay_hours": 1,
+  "forward_hours": 24,
+  "tail_quantiles": [0.25, 0.75],
+  "bootstrap": {"draws": 4000, "seed": 52105, "lengths": [5, 10, 20], "primary_length": 10},
+  "gate": {"min_mse_improvement": 0.0025, "min_improving_cells": 3, "min_tail_observations": 20, "min_reversal": 0.003, "min_low_tail_gross": 0.003}
+}

@@ -1,6 +1,6 @@
 # Conditional Phase 6 research proposal
 
-**Status.** Protocol proposal only. The private Phase 5B report records the development evidence and recommendation. Review and separately authorize a preregistered matched static baseline study before any adaptive implementation. Reconsider simpler fixed exposure and lower-turnover signals first. Approval of this proposal would not grant data disclosure rights or open a reserved window.
+**Status.** Protocol proposal only. The Phase 5C matched static study is complete and the implementation gate remains closed. The private Phase 5C report records the evidence and an alternative development proposal. Any further study requires a new registration. Approval of this proposal would not grant data disclosure rights or open a reserved window. [Matched study protocol](MATCHED_BENCHMARK_STUDY.md)
 
 ## Economic hypothesis and initial scope
 

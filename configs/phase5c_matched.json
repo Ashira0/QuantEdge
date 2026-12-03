@@ -1,0 +1,15 @@
+{
+  "protocol": "phase5c-matched-v1",
+  "groups": {
+    "MATCH-001": "EXP-001",
+    "MATCH-002": "EXP-002",
+    "MATCH-003": "EXP-003",
+    "MATCH-004": "EXP-004"
+  },
+  "folds": [
+    {"train_start": "2021-01-01", "evaluate_start": "2022-01-01", "evaluate_end": "2023-01-01"},
+    {"train_start": "2021-01-01", "evaluate_start": "2023-01-01", "evaluate_end": "2024-01-01"}
+  ],
+  "bootstrap": {"lengths": [5, 10, 20], "primary_length": 10, "draws": 4000, "seed": 52105, "matched_family_size": 48},
+  "decision": {"min_sharpe_improvement": 0.10, "min_relative_drawdown_reduction": 0.10, "max_annual_relative_wealth_sacrifice": 0.02, "max_exposure_gap": 0.10, "max_relative_volatility_gap": 0.25}
+}

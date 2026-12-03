@@ -6,25 +6,26 @@ QuantEdge is a Python research platform for testing systematic spot trading stra
 
 | Component | Responsibility |
 | --- | --- |
-| `src/data_engine/` | Checksum-verified archive and CSV imports, UTC normalization, data quality checks, and four-hour aggregation from complete hourly intervals |
-| `src/backtesting/` | Chronological simulation, cash and position accounting, equity marks, trade ledgers, and passive benchmarks |
+| `src/data_engine/` | Checksum-verified Binance spot and optional funding imports, UTC normalization, hourly-to-daily reconciliation, instrument identity and eligibility, partitioned Parquet, and four-hour candle aggregation |
+| `src/backtesting/` | Chronological simulation, single- and multi-asset cash and position accounting, equity marks, trade ledgers, and passive benchmarks |
 | `src/execution/`, `src/risk/` | Next-open execution, fees, spread and adverse slippage, order outcomes, and long-or-cash position sizing |
 | `src/indicators/`, `src/strategies/` | Causal indicators, fixed EMA crossover, z-score mean reversion, and Donchian breakout strategies, and an experiment runner |
-| `src/analytics/` | Return, drawdown, and exposure metrics, common hourly portfolio valuation, training-only risk matching, equal-initial-weight strategy sleeves, and paired block-bootstrap intervals |
+| `src/analytics/` | Return, drawdown, and exposure metrics, common hourly valuation, training-only risk matching, paired block-bootstrap intervals, and registered development studies |
+| `configs/`, `research/`, `docs/` | Experiment protocols, public exchange notice references, and research methodology |
 | `tests/` | Deterministic synthetic fixtures, simulated costs, data-quality cases, and mocked network requests |
 
 ## Local development
 
-Use Python 3.12. From PowerShell in the repository root:
+Use Python 3.12. Run these commands from PowerShell in the repository root.
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m pytest -q -W error
 ```
 
-Run the synthetic transaction example and baseline comparison:
+Run the synthetic transaction example and baseline comparison.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.backtesting
@@ -35,12 +36,14 @@ Both examples use generated candles. The comparison runner writes configuration,
 
 ## Research methodology
 
-Strategies act on completed UTC candles. Orders use the next eligible open, with explicit trading costs and gap handling. The research design uses Binance spot BTC/USDT and ETH/USDT at one-hour and four-hour resolutions. Benchmarks include cash, passive holdings, static strategy allocations, and training-only exposure and volatility matches.
+Strategies act on completed UTC candles. Orders use the next eligible open, with explicit trading costs and gap handling. The baseline studies use Binance spot BTC/USDT and ETH/USDT. Benchmarks include cash, passive holdings, static strategy allocations, and training-only exposure and volatility matches.
 
 Development spans 2021–2023. Quarterly walk-forward validation is reserved for 2024–2025, with 2026 reserved for a single final holdout. The methodology specifies causal timing, dataset and source fingerprints, common-clock risk measurements, and uncertainty estimates that account for serial dependence. See the [research protocol](docs/RESEARCH_PROTOCOL.md), [backtesting methodology](docs/BACKTESTING_METHODOLOGY.md), [baseline rules](docs/BASELINE_STRATEGIES.md), and [statistical validation](docs/STATISTICAL_VALIDATION.md).
 
 ## Current status
 
-The data pipeline, simulator, baseline comparisons, and Phase 5B development diagnostics are complete. Phase 5C and Phase 6 work is paused, including implementation of adaptive allocation. Validation and holdout strategy evaluation remain reserved. The exploratory development work has yet to establish profitability, persistent alpha, or commercial effectiveness. See the [project plan](PROJECT_PLAN.md), [progress record](PROGRESS.md), and [experiment registrations](research/EXPERIMENT_LOG.md).
+Phase 7B completed a registered 15-market data-quality pilot using 2021–2023 hourly and native daily spot candles, plus optional funding on a separate subset. It tested storage and checksum integrity, historical instrument identity, and weekly point-in-time eligibility. The pilot evaluated data readiness only. Research is paused before Phase 7C, and validation and holdout remain reserved. The development studies have yet to establish profitability, persistent alpha, or commercial effectiveness. [Universe protocol](docs/HISTORICAL_UNIVERSE_PROTOCOL.md) · [Instrument identity and exit policy](docs/INSTRUMENT_IDENTITY_PROTOCOL.md) · [Data architecture](docs/EXPANDED_DATA_ARCHITECTURE.md)
 
-Market data, publisher checksum files, dataset-specific acceptance records, provider correspondence, and restricted financial reports stay local. Reproducing a historical run requires separate access to the authorized inputs, local quality approval, and frozen run records. The checked-in [Phase 5 settings](configs/phase5_initial.json) describe the evaluation design without embedding those artifacts.
+See the [project plan](PROJECT_PLAN.md), [progress record](PROGRESS.md), and [experiment registrations](research/EXPERIMENT_LOG.md) for the completed benchmark, momentum, order-flow, and funding studies.
+
+Raw and processed market data, publisher checksums, provider correspondence, and restricted research outputs stay local. Reproducing a historical run requires authorized inputs, local quality approval, and frozen run records. The [Phase 5 settings](configs/phase5_initial.json) and [Phase 7B registration](configs/phase7b_pilot.json) define their respective protocols.

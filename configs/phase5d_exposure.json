@@ -1,0 +1,17 @@
+{
+  "protocol": "phase5d-exposure-v1",
+  "candidates": {
+    "RISK-001": {"rule": "constant", "allocation": 0.5},
+    "RISK-002": {"rule": "volatility", "lookback": 30, "target": 0.25, "cap": 0.95},
+    "RISK-003": {"rule": "trend", "lookback": 120, "above": 0.95, "below": 0.25}
+  },
+  "rebalance": {"weekday": 0, "hour_utc": 0, "allocation_band": 0.05},
+  "training_score_start": "2021-05-02",
+  "fold_starts": ["2022-01-01", "2023-01-01"],
+  "costs": {
+    "base": {"fee_bps": 10, "slippage_bps": 5, "half_spread_bps": 0},
+    "stress": {"fee_bps": 20, "slippage_bps": 10, "half_spread_bps": 0}
+  },
+  "bootstrap": {"lengths": [5, 10, 20], "primary_length": 10, "draws": 4000, "seed": 52105, "family_size": 48},
+  "gate": {"min_sharpe_delta": 0.1, "min_drawdown_reduction": 0.1, "max_wealth_sacrifice": 0.02, "max_exposure_gap": 0.1, "max_volatility_gap": 0.25}
+}

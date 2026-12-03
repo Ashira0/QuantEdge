@@ -62,7 +62,7 @@ def verify_checksum(month: Month, content: bytes, checksum: bytes) -> str:
     return expected
 
 
-def parse_month(month: Month, content: bytes) -> tuple[pd.DataFrame, pd.DataFrame]:
+def parse_month(month: Month, content: bytes, *, strict_clock: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
     try:
         with ZipFile(io.BytesIO(content)) as archive:
             members = archive.infolist()
@@ -83,7 +83,7 @@ def parse_month(month: Month, content: bytes) -> tuple[pd.DataFrame, pd.DataFram
     window = month.window
     unit = "us" if month.year >= 2025 else "ms"
     tick = pd.Timedelta(1, unit=unit)
-    step = STEPS[month.interval]
+    step = pd.Timedelta(days=1) if month.interval == "1d" else STEPS[month.interval]
     timestamps, values, extra = [], [], []
     for i, row in enumerate(csv.reader(io.StringIO(data.decode("utf-8-sig")), strict=True)):
         if i == 0 and tuple(row) == HEADER:
@@ -94,7 +94,7 @@ def parse_month(month: Month, content: bytes) -> tuple[pd.DataFrame, pd.DataFram
         closing = pd.Timestamp(int(row[6]), unit=unit, tz="UTC")
         window.require_timestamp(opening)
         window.require_timestamp(closing)
-        if not opening <= closing <= opening + step - tick:
+        if strict_clock and not opening <= closing <= opening + step - tick:
             raise ValueError("Binance kline close timestamp falls outside its scheduled interval")
         timestamps.append(opening)
         values.append((*row[1:6], row[8]))

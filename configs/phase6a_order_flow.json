@@ -1,0 +1,12 @@
+{
+  "id": "FLOW-001",
+  "training_year": 2021,
+  "evaluation_years": [2022, 2023],
+  "feature_hours": 24,
+  "decision_hour_utc": 0,
+  "execution_delay_hours": 1,
+  "forward_hours": 24,
+  "high_residual_quantile": 0.75,
+  "bootstrap": {"draws": 4000, "seed": 52105, "lengths": [5, 10, 20], "primary_length": 10},
+  "gate": {"min_mse_improvement": 0.0025, "min_improving_cells": 3, "min_selected_per_asset": 20, "min_selected_gross": 0.006, "min_selected_uplift": 0.003}
+}

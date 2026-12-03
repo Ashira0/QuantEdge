@@ -20,6 +20,9 @@ dist/
 *.egg-info/
 *.tmp
 *.temp
+*.part
+*.partial
+*.download
 *.bak
 *.swp
 *~
@@ -69,6 +72,7 @@ secrets/
 *.csv
 *.tsv
 *.parquet
+*.parq
 *.feather
 *.arrow
 *.duckdb
@@ -84,6 +88,7 @@ secrets/
 *.rar
 *.tar
 *.tgz
+*.tar.*
 *.gz
 *.bz2
 *.xz
